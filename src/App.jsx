@@ -12,6 +12,7 @@ const DONOR_FORM_VIEW_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSfNiUCJB-pkqhM0ykO-AGffZrxzhWpivj1gSOs_Nba0AheXNg/viewform';
 
 const LANGUAGE_STORAGE_KEY = 'get_a_quran_ui_lang';
+const FORM_LANGUAGE_STORAGE_KEY = 'get_a_quran_form_lang';
 const PAGE_IDS = ['home', 'request', 'support-mission', 'about-us'];
 
 const getPageFromHash = () => {
@@ -81,7 +82,6 @@ const UI_COPY = {
     insideSampleHeader: 'Inside Page Sample • Tarjuma: Fateh Muhammad Jalandhari',
     formBadge: 'Request Form',
     formHeading: 'Enter Your Details to Receive a Quran',
-    formLanguageLabel: 'Form language',
     shareBtn: 'Share Form',
     copiedBtn: 'Link Copied!',
     newTabBtn: 'New Tab',
@@ -107,7 +107,6 @@ const UI_COPY = {
     donateSharedMsg: 'Mission Link Copied!',
     donorFormBadge: 'Donor Form',
     donorFormHeading: 'Sponsor a Mushaf (Sadaqah Jariyah)',
-    donorFormLanguageLabel: 'Form language',
     donorLoadingTitle: 'Loading Donor Form...',
     donorFormPrivacyNote:
       'Your contribution details are submitted directly via our official form so our volunteer team can confirm receipt and dispatch copies.',
@@ -195,7 +194,6 @@ const UI_COPY = {
     insideSampleHeader: 'اندرونی صفحے کا نمونہ • ترجمہ: فتح محمد جالندھری',
     formBadge: 'درخواست فارم',
     formHeading: 'قرآن پاک حاصل کرنے کے لیے اپنی تفصیلات درج کریں',
-    formLanguageLabel: 'فارم کی زبان',
     shareBtn: 'فارم شیئر کریں',
     copiedBtn: 'لنک کاپی ہو گیا!',
     newTabBtn: 'نیا ٹیب',
@@ -221,7 +219,6 @@ const UI_COPY = {
     donateSharedMsg: 'مشن کا لنک کاپی ہو گیا!',
     donorFormBadge: 'عطیات فارم',
     donorFormHeading: 'قرآن پاک کا نسخہ ہدیہ کریں (صدقہ جاریہ)',
-    donorFormLanguageLabel: 'فارم کی زبان',
     donorLoadingTitle: 'عطیات فارم لوڈ ہو رہا ہے...',
     donorFormPrivacyNote:
       'آپ کی تفصیلات براہِ راست ہمارے آفیشل فارم کے ذریعے جمع ہوتی ہیں تاکہ ہماری رضاکار ٹیم تصدیق کر کے آپ کی جانب سے نسخے روانہ کر سکے۔',
@@ -273,7 +270,9 @@ export const GetAQuran = () => {
   const [formLang, setFormLang] = useState(() => {
     if (typeof window !== 'undefined') {
       try {
-        const savedLang = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+        const savedLang =
+          window.localStorage.getItem(FORM_LANGUAGE_STORAGE_KEY) ??
+          window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
         if (savedLang === 'ur' || savedLang === 'en') return savedLang;
       } catch {
         // Use the default language if storage access is restricted.
@@ -302,6 +301,28 @@ export const GetAQuran = () => {
   }, [uiLang]);
 
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(FORM_LANGUAGE_STORAGE_KEY, formLang);
+      } catch {
+        // Keep the selected form language for the current page if storage is unavailable.
+      }
+    }
+  }, [formLang]);
+
+  useEffect(() => {
+    if (currentPage !== 'request' || !isFormLoading) return undefined;
+    const timeoutId = window.setTimeout(() => setIsFormLoading(false), 10000);
+    return () => window.clearTimeout(timeoutId);
+  }, [currentPage, formLang, isFormLoading]);
+
+  useEffect(() => {
+    if (currentPage !== 'support-mission' || !isDonorFormLoading) return undefined;
+    const timeoutId = window.setTimeout(() => setIsDonorFormLoading(false), 10000);
+    return () => window.clearTimeout(timeoutId);
+  }, [currentPage, formLang, isDonorFormLoading]);
+
+  useEffect(() => {
     const syncPageWithHash = () => setCurrentPage(getPageFromHash());
     window.addEventListener('popstate', syncPageWithHash);
     window.addEventListener('hashchange', syncPageWithHash);
@@ -319,9 +340,10 @@ export const GetAQuran = () => {
   const donorFormEmbedUrl = `${DONOR_FORM_VIEW_URL}?embedded=true&hl=${formLang}`;
 
   const changeFormLanguage = (language) => {
+    if (language === formLang) return;
     setFormLang(language);
-    setIsFormLoading(true);
-    setIsDonorFormLoading(true);
+    if (currentPage === 'request') setIsFormLoading(true);
+    if (currentPage === 'support-mission') setIsDonorFormLoading(true);
   };
 
   const navigateToPage = (page) => {
@@ -399,7 +421,7 @@ export const GetAQuran = () => {
       <IntroSplash uiLang={uiLang} />
       {/* Sticky Navigation */}
       <header className="sticky top-0 z-40 border-b border-[#E5DEC9] bg-[#FAF7F0]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3.5 py-3 sm:gap-3 sm:px-6 sm:py-3.5 lg:px-8">
+        <div dir="ltr" className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3.5 py-3 sm:gap-3 sm:px-6 sm:py-3.5 lg:px-8">
           {/* Brand Logo + Title */}
           <a
             href="#home"
@@ -427,7 +449,7 @@ export const GetAQuran = () => {
                 event.preventDefault();
                 navigateToPage('support-mission');
               }}
-              className={`hidden font-semibold text-[#57534E] transition-colors hover:text-[#134E3A] md:inline-block ${
+              className={`hidden items-center justify-center rounded-full border border-[#D8CCA8] bg-[#F3EDE0] px-3 py-2 font-semibold text-[#57534E] shadow-sm transition-colors hover:border-[#B68635] hover:bg-[#E5DEC9] hover:text-[#134E3A] md:inline-flex ${
                 isUrdu ? 'text-sm leading-normal' : 'text-sm'
               }`}
             >
@@ -440,7 +462,7 @@ export const GetAQuran = () => {
                 event.preventDefault();
                 navigateToPage('about-us');
               }}
-              className={`hidden font-semibold text-[#57534E] transition-colors hover:text-[#134E3A] md:inline-block ${
+              className={`hidden items-center justify-center rounded-full border border-[#D8CCA8] bg-[#F3EDE0] px-3 py-2 font-semibold text-[#57534E] shadow-sm transition-colors hover:border-[#B68635] hover:bg-[#E5DEC9] hover:text-[#134E3A] md:inline-flex ${
                 isUrdu ? 'text-sm leading-normal' : 'text-sm'
               }`}
             >
@@ -927,33 +949,6 @@ export const GetAQuran = () => {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <div
-                      role="group"
-                      aria-label={t.formLanguageLabel}
-                      dir="ltr"
-                      className="inline-flex items-center rounded-full border border-[#D8CCA8] bg-[#F3EDE0] p-0.5"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => changeFormLanguage('en')}
-                        aria-pressed={formLang === 'en'}
-                        className={`rounded-full px-2.5 py-1 font-['Plus_Jakarta_Sans',sans-serif] text-[11px] font-semibold ${
-                          formLang === 'en' ? 'bg-[#FAF7F0] text-[#134E3A] shadow-sm' : 'text-[#57534E]'
-                        }`}
-                      >
-                        English
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => changeFormLanguage('ur')}
-                        aria-pressed={formLang === 'ur'}
-                        className={`rounded-full px-2.5 py-1 font-['Amiri',serif] text-xs font-bold ${
-                          formLang === 'ur' ? 'bg-[#FAF7F0] text-[#134E3A] shadow-sm' : 'text-[#57534E]'
-                        }`}
-                      >
-                        اردو
-                      </button>
-                    </div>
                     <button
                       type="button"
                       onClick={handleCopyFormLink}
@@ -1200,33 +1195,6 @@ export const GetAQuran = () => {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
-                      <div
-                        role="group"
-                        aria-label={t.donorFormLanguageLabel}
-                        dir="ltr"
-                        className="inline-flex items-center rounded-full border border-[#D8CCA8] bg-[#F3EDE0] p-0.5"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => changeFormLanguage('en')}
-                          aria-pressed={formLang === 'en'}
-                          className={`rounded-full px-2.5 py-1 font-['Plus_Jakarta_Sans',sans-serif] text-[11px] font-semibold ${
-                            formLang === 'en' ? 'bg-[#FAF7F0] text-[#134E3A] shadow-sm' : 'text-[#57534E]'
-                          }`}
-                        >
-                          English
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => changeFormLanguage('ur')}
-                          aria-pressed={formLang === 'ur'}
-                          className={`rounded-full px-2.5 py-1 font-['Amiri',serif] text-xs font-bold ${
-                            formLang === 'ur' ? 'bg-[#FAF7F0] text-[#134E3A] shadow-sm' : 'text-[#57534E]'
-                          }`}
-                        >
-                          اردو
-                        </button>
-                      </div>
                       <button
                         type="button"
                         onClick={handleCopyDonorFormLink}
