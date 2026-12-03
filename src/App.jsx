@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import IntroSplash from './components/IntroSplash.jsx';
+import './App.css';
 
 // Vite serves files in /public directly at the root URL
 const Logo = '/logo.png';
@@ -449,7 +450,7 @@ export const GetAQuran = () => {
                 event.preventDefault();
                 navigateToPage('support-mission');
               }}
-              className={`hidden items-center justify-center rounded-full border border-[#D8CCA8] bg-[#F3EDE0] px-3 py-2 font-semibold text-[#57534E] shadow-sm transition-colors hover:border-[#B68635] hover:bg-[#E5DEC9] hover:text-[#134E3A] md:inline-flex ${
+              className={`hidden items-center justify-center rounded-xl border border-[#D8CCA8] bg-[#F3EDE0] px-3 py-2 font-semibold text-[#57534E] shadow-sm transition-colors hover:border-[#B68635] hover:bg-[#E5DEC9] hover:text-[#134E3A] md:inline-flex ${
                 isUrdu ? 'text-sm leading-normal' : 'text-sm'
               }`}
             >
@@ -462,7 +463,7 @@ export const GetAQuran = () => {
                 event.preventDefault();
                 navigateToPage('about-us');
               }}
-              className={`hidden items-center justify-center rounded-full border border-[#D8CCA8] bg-[#F3EDE0] px-3 py-2 font-semibold text-[#57534E] shadow-sm transition-colors hover:border-[#B68635] hover:bg-[#E5DEC9] hover:text-[#134E3A] md:inline-flex ${
+              className={`hidden items-center justify-center rounded-xl border border-[#D8CCA8] bg-[#F3EDE0] px-3 py-2 font-semibold text-[#57534E] shadow-sm transition-colors hover:border-[#B68635] hover:bg-[#E5DEC9] hover:text-[#134E3A] md:inline-flex ${
                 isUrdu ? 'text-sm leading-normal' : 'text-sm'
               }`}
             >
@@ -474,7 +475,7 @@ export const GetAQuran = () => {
               role="group"
               aria-label="Language selector"
               dir="ltr"
-              className="inline-flex items-center rounded-full border border-[#D8CCA8] bg-[#F3EDE0] p-0.5 sm:p-1"
+              className="inline-flex items-center rounded-xl border border-[#D8CCA8] bg-[#F3EDE0] p-0.5 sm:p-1"
             >
               <button
                 type="button"
@@ -483,7 +484,7 @@ export const GetAQuran = () => {
                   changeFormLanguage('en');
                 }}
                 aria-pressed={uiLang === 'en'}
-                className={`rounded-full px-2.5 py-1 font-['Plus_Jakarta_Sans',sans-serif] text-[11px] font-semibold transition-all sm:px-3 sm:text-xs ${
+                className={`rounded-lg px-2.5 py-1 font-['Plus_Jakarta_Sans',sans-serif] text-[11px] font-semibold transition-all sm:px-3 sm:text-xs ${
                   uiLang === 'en'
                     ? 'bg-[#134E3A] text-[#FAF7F0] shadow-sm'
                     : 'text-[#57534E] hover:text-[#1C1917]'
@@ -498,7 +499,7 @@ export const GetAQuran = () => {
                   changeFormLanguage('ur');
                 }}
                 aria-pressed={uiLang === 'ur'}
-                className={`rounded-full px-2.5 py-1 font-['Amiri',serif] text-xs font-bold leading-none transition-all sm:px-3 sm:text-sm ${
+                className={`rounded-lg px-2.5 py-1 font-['Amiri',serif] text-xs font-bold leading-none transition-all sm:px-3 sm:text-sm ${
                   uiLang === 'ur'
                     ? 'bg-[#134E3A] text-[#FAF7F0] shadow-sm'
                     : 'text-[#57534E] hover:text-[#1C1917]'
@@ -629,9 +630,9 @@ export const GetAQuran = () => {
       {/* Hero Section */}
       <section
         id="top"
-        className="relative overflow-hidden border-b border-[#E5DEC9] py-10 sm:py-16 lg:py-24"
+        className="hero-sandstorm relative overflow-hidden border-b border-[#E5DEC9] py-10 sm:py-16 lg:py-24"
       >
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           {/* <p
             dir="rtl"
             className="mb-3 font-['Amiri',serif] text-xl text-[#134E3A] sm:mb-4 sm:text-3xl"
@@ -683,7 +684,7 @@ export const GetAQuran = () => {
             <button
               type="button"
               onClick={scrollToRequestForm}
-              className={`min-h-[48px] w-full rounded-full bg-[#134E3A] px-7 py-3.5 font-semibold text-[#FAF7F0] shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#0E3B2C] hover:shadow-lg sm:w-auto sm:px-8 sm:py-4 ${
+              className={`min-h-[48px] w-full rounded-xl bg-[#134E3A] px-7 py-3.5 font-semibold text-[#FAF7F0] shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#0E3B2C] hover:shadow-lg sm:w-auto sm:px-8 sm:py-4 ${
                 isUrdu ? 'text-base leading-relaxed' : 'text-sm sm:text-base'
               }`}
             >
@@ -879,7 +880,7 @@ export const GetAQuran = () => {
             {t.homeSteps.map((step, index) => (
               <article
                 key={step.title}
-                className="rounded-2xl border border-[#DFD6BE] bg-[#FAF7F0] p-5 shadow-sm sm:p-6"
+                className="gold-card overflow-hidden rounded-2xl border border-[#DFD6BE] bg-[#FAF7F0] p-5 shadow-sm sm:p-6"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#134E3A] font-['Lora',serif] text-lg font-bold text-[#E6C786]">
                   {index + 1}
@@ -920,7 +921,7 @@ export const GetAQuran = () => {
           {/* Right Column: Integrated Request Google Form Card */}
           <div className="lg:col-span-7">
             <div
-              className={`overflow-hidden rounded-3xl border bg-white shadow-sm transition-all duration-500 ${
+              className={`gold-card overflow-hidden rounded-3xl border bg-white shadow-sm transition-all duration-500 ${
                 highlightForm
                   ? 'border-[#134E3A] ring-4 ring-[#134E3A]/15'
                   : 'border-[#E5DEC9]'
@@ -1052,7 +1053,7 @@ export const GetAQuran = () => {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
             {/* Left Column: Illustration + Sadaqah Jariyah Message */}
             <div className="lg:col-span-5 lg:sticky lg:top-24">
-              <div className="overflow-hidden rounded-3xl border border-[#DFD6BE] bg-[#FAF7F0] shadow-sm">
+              <div className="gold-card overflow-hidden rounded-3xl border border-[#DFD6BE] bg-[#FAF7F0] shadow-sm">
                 <div className="aspect-[16/10] w-full overflow-hidden bg-[#134E3A]">
                   <img
                     src={DonateMissionImg}
@@ -1166,7 +1167,7 @@ export const GetAQuran = () => {
             {/* Right Column: Integrated Donor Google Form Card */}
             <div ref={donorFormCardRef} className="scroll-mt-20 lg:col-span-7">
               <div
-                className={`overflow-hidden rounded-3xl border bg-white shadow-sm transition-all duration-500 ${
+                className={`gold-card overflow-hidden rounded-3xl border bg-white shadow-sm transition-all duration-500 ${
                   highlightDonorForm
                     ? 'border-[#134E3A] ring-4 ring-[#134E3A]/15'
                     : 'border-[#E5DEC9]'
@@ -1340,7 +1341,7 @@ export const GetAQuran = () => {
             {t.aboutPillars.map((pillar, index) => (
               <div
                 key={index}
-                className="rounded-2xl border border-[#DFD6BE] bg-[#FAF7F0] p-5 shadow-sm transition-colors hover:border-[#B68635] sm:p-6"
+                className="gold-card overflow-hidden rounded-2xl border border-[#DFD6BE] bg-[#FAF7F0] p-5 shadow-sm transition-colors hover:border-[#B68635] sm:p-6"
               >
                 <div className="mb-3.5 flex h-10 w-10 items-center justify-center rounded-xl bg-[#134E3A] text-[#E6C786] sm:mb-4">
                   {index === 0 && (

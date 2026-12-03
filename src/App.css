@@ -1,1 +1,86 @@
 @import "tailwindcss";
+
+.hero-sandstorm {
+  isolation: isolate;
+}
+
+.hero-sandstorm::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 4% 76%, rgb(230 199 134 / 17%), transparent 34%),
+    radial-gradient(ellipse at 96% 28%, rgb(182 134 53 / 12%), transparent 36%);
+  content: '';
+  pointer-events: none;
+}
+
+.hero-sandstorm::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    radial-gradient(circle, rgb(182 134 53 / 42%) 1px, transparent 1.6px),
+    radial-gradient(circle, rgb(230 199 134 / 54%) 1.2px, transparent 1.8px),
+    radial-gradient(
+      ellipse 43% 58% at 108% 52%,
+      transparent 65%,
+      rgb(182 134 53 / 44%) 66%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 34% 45% at 108% 52%,
+      transparent 65%,
+      rgb(230 199 134 / 50%) 66%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 38% 54% at -8% 44%,
+      transparent 65%,
+      rgb(182 134 53 / 38%) 66%,
+      transparent 68%
+    );
+  background-position:
+    0 0,
+    31px 23px,
+    0 0,
+    0 0,
+    0 0;
+  background-size:
+    83px 67px,
+    127px 101px,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  content: '';
+  mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    transparent 34%,
+    transparent 66%,
+    #000 100%
+  );
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.gold-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.gold-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.gold-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 2% 4%, rgb(230 199 134 / 18%), transparent 30%),
+    radial-gradient(ellipse at 98% 96%, rgb(182 134 53 / 13%), transparent 34%);
+  content: '';
+}
