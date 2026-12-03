@@ -6,10 +6,10 @@ const Logo = '/logo.png';
 const DonateMissionImg = '/donate-mission.jpg';
 
 const REQUEST_FORM_VIEW_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSejb8t6n8Ueerspex4uf6swcg7AHybMlWZUA2rCo-Gf-sKr_g/viewform';
+  'https://docs.google.com/forms/d/e/1FAIpQLScban7I3oEvk6w3csWtOsxwvoE8JpQIeZ5YQjVZLMJSnlwxZQ/viewform';
 
 const DONOR_FORM_VIEW_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSfNiUCJB-pkqhM0ykO-AGffZrxzhWpivj1gSOs_Nba0AheXNg/viewform';
+  'https://docs.google.com/forms/d/e/1FAIpQLSc4hPyiHbh7UCoilIfLcCs6n5A-d45UPUTLHJPoON8YUwdBJw/viewform';
 
 const LANGUAGE_STORAGE_KEY = 'get_a_quran_ui_lang';
 const FORM_LANGUAGE_STORAGE_KEY = 'get_a_quran_form_lang';
