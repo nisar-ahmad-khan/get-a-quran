@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://getaquran.pk/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getaquran.pk/" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://getaquran.pk/ur/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getaquran.pk/" />
+  </url>
+  <url>
+    <loc>https://getaquran.pk/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getaquran.pk/about" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://getaquran.pk/ur/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getaquran.pk/about" />
+  </url>
+  <url>
+    <loc>https://getaquran.pk/support</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getaquran.pk/support" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://getaquran.pk/ur/support" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getaquran.pk/support" />
+  </url>
+  <url>
+    <loc>https://getaquran.pk/request</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getaquran.pk/request" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://getaquran.pk/ur/request" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getaquran.pk/request" />
+  </url>
+  <url>
+    <loc>https://getaquran.pk/ur/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getaquran.pk/" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://getaquran.pk/ur/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getaquran.pk/" />
+  </url>
+  <url>
+    <loc>https://getaquran.pk/ur/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getaquran.pk/about" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://getaquran.pk/ur/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getaquran.pk/about" />
+  </url>
+  <url>
+    <loc>https://getaquran.pk/ur/support</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getaquran.pk/support" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://getaquran.pk/ur/support" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getaquran.pk/support" />
+  </url>
+  <url>
+    <loc>https://getaquran.pk/ur/request</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getaquran.pk/request" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://getaquran.pk/ur/request" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getaquran.pk/request" />
+  </url>
+</urlset>

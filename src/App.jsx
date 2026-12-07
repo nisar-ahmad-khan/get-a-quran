@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import IntroSplash from './components/IntroSplash.jsx';
 import './App.css';
+import { getPageMetadata, getPagePath, getRouteFromPath } from './seo.js';
 
 // Vite serves files in /public directly at the root URL
-const Logo = '/logo.png';
-const DonateMissionImg = '/donate-mission.jpg';
+const Logo = '/logo.webp';
+const DonateMissionImg = '/donate-mission.webp';
 
 const REQUEST_FORM_VIEW_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLScban7I3oEvk6w3csWtOsxwvoE8JpQIeZ5YQjVZLMJSnlwxZQ/viewform';
@@ -12,16 +12,9 @@ const REQUEST_FORM_VIEW_URL =
 const DONOR_FORM_VIEW_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSc4hPyiHbh7UCoilIfLcCs6n5A-d45UPUTLHJPoON8YUwdBJw/viewform';
 
-const LANGUAGE_STORAGE_KEY = 'get_a_quran_ui_lang';
-const FORM_LANGUAGE_STORAGE_KEY = 'get_a_quran_form_lang';
-const PAGE_IDS = ['home', 'request', 'support-mission', 'about-us'];
-
-const getPageFromHash = () => {
-  if (typeof window === 'undefined') return 'home';
-  const hash = window.location.hash.slice(1);
-  if (hash === 'top') return 'home';
-  if (hash === 'request-form') return 'request';
-  return PAGE_IDS.includes(hash) ? hash : 'home';
+const getInitialRoute = () => {
+  if (typeof window === 'undefined') return { page: 'home', language: 'en' };
+  return getRouteFromPath(window.location.pathname);
 };
 
 const UI_COPY = {
@@ -251,36 +244,17 @@ const UI_COPY = {
   },
 };
 
-export const GetAQuran = () => {
+export const GetAQuran = ({ initialPage, initialLang } = {}) => {
   const donorFormCardRef = useRef(null);
-  const [currentPage, setCurrentPage] = useState(getPageFromHash);
-
-  const [uiLang, setUiLang] = useState(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const savedLang = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-        if (savedLang === 'ur' || savedLang === 'en') {
-          return savedLang;
-        }
-      } catch {
-        // Fallback to default language if storage access is restricted
-      }
-    }
-    return 'en';
-  });
-  const [formLang, setFormLang] = useState(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const savedLang =
-          window.localStorage.getItem(FORM_LANGUAGE_STORAGE_KEY) ??
-          window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-        if (savedLang === 'ur' || savedLang === 'en') return savedLang;
-      } catch {
-        // Use the default language if storage access is restricted.
-      }
-    }
-    return 'en';
-  });
+  const [currentPage, setCurrentPage] = useState(
+    () => initialPage ?? getInitialRoute().page,
+  );
+  const [uiLang, setUiLang] = useState(
+    () => initialLang ?? getInitialRoute().language,
+  );
+  const [formLang, setFormLang] = useState(
+    () => initialLang ?? getInitialRoute().language,
+  );
 
   const [isFormLoading, setIsFormLoading] = useState(true);
   const [isDonorFormLoading, setIsDonorFormLoading] = useState(true);
@@ -292,24 +266,40 @@ export const GetAQuran = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        window.localStorage.setItem(LANGUAGE_STORAGE_KEY, uiLang);
-      } catch {
-        // Ignore storage write errors in restricted browsing modes
-      }
-    }
-  }, [uiLang]);
+    const metadata = getPageMetadata(currentPage, uiLang);
+    document.documentElement.lang = uiLang;
+    document.documentElement.dir = uiLang === 'ur' ? 'rtl' : 'ltr';
+    document.title = metadata.title;
 
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        window.localStorage.setItem(FORM_LANGUAGE_STORAGE_KEY, formLang);
-      } catch {
-        // Keep the selected form language for the current page if storage is unavailable.
-      }
-    }
-  }, [formLang]);
+    const setMetaContent = (selector, content) => {
+      const element = document.querySelector(selector);
+      if (element) element.setAttribute('content', content);
+    };
+
+    setMetaContent('meta[name="description"]', metadata.description);
+    setMetaContent('meta[property="og:title"]', metadata.title);
+    setMetaContent('meta[property="og:description"]', metadata.description);
+    setMetaContent('meta[property="og:url"]', metadata.canonical);
+    setMetaContent('meta[property="og:locale"]', metadata.locale);
+    setMetaContent('meta[property="og:image"]', metadata.image);
+    setMetaContent('meta[name="twitter:title"]', metadata.title);
+    setMetaContent('meta[name="twitter:description"]', metadata.description);
+    setMetaContent('meta[name="twitter:image"]', metadata.image);
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', metadata.canonical);
+
+    document
+      .querySelectorAll('link[rel="alternate"][hreflang]')
+      .forEach((element) => element.remove());
+    metadata.alternates.forEach(({ language, href }) => {
+      const link = document.createElement('link');
+      link.rel = 'alternate';
+      link.hreflang = language;
+      link.href = href;
+      document.head.append(link);
+    });
+  }, [currentPage, uiLang]);
 
   useEffect(() => {
     if (currentPage !== 'request' || !isFormLoading) return undefined;
@@ -324,12 +314,15 @@ export const GetAQuran = () => {
   }, [currentPage, formLang, isDonorFormLoading]);
 
   useEffect(() => {
-    const syncPageWithHash = () => setCurrentPage(getPageFromHash());
-    window.addEventListener('popstate', syncPageWithHash);
-    window.addEventListener('hashchange', syncPageWithHash);
+    const syncPageWithPath = () => {
+      const route = getRouteFromPath(window.location.pathname);
+      setCurrentPage(route.page);
+      setUiLang(route.language);
+      setFormLang(route.language);
+    };
+    window.addEventListener('popstate', syncPageWithPath);
     return () => {
-      window.removeEventListener('popstate', syncPageWithHash);
-      window.removeEventListener('hashchange', syncPageWithHash);
+      window.removeEventListener('popstate', syncPageWithPath);
     };
   }, []);
 
@@ -340,19 +333,21 @@ export const GetAQuran = () => {
   const donorFormViewUrl = `${DONOR_FORM_VIEW_URL}?hl=${formLang}`;
   const donorFormEmbedUrl = `${DONOR_FORM_VIEW_URL}?embedded=true&hl=${formLang}`;
 
-  const changeFormLanguage = (language) => {
-    if (language === formLang) return;
+  const changeLanguage = (language) => {
+    if (language === uiLang) return;
+    setUiLang(language);
     setFormLang(language);
     if (currentPage === 'request') setIsFormLoading(true);
     if (currentPage === 'support-mission') setIsDonorFormLoading(true);
+    window.history.pushState(null, '', getPagePath(currentPage, language));
   };
 
   const navigateToPage = (page) => {
     setMobileMenuOpen(false);
     setCurrentPage(page);
-    const nextHash = page === 'home' ? '#home' : `#${page}`;
-    if (window.location.hash !== nextHash) {
-      window.history.pushState(null, '', nextHash);
+    const nextPath = getPagePath(page, uiLang);
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState(null, '', nextPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -419,13 +414,12 @@ export const GetAQuran = () => {
           : "font-['Plus_Jakarta_Sans',sans-serif]"
       }`}
     >
-      <IntroSplash uiLang={uiLang} />
       {/* Sticky Navigation */}
       <header className="sticky top-0 z-40 border-b border-[#E5DEC9] bg-[#FAF7F0]/95 backdrop-blur-md">
         <div dir="ltr" className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3.5 py-3 sm:gap-3 sm:px-6 sm:py-3.5 lg:px-8">
           {/* Brand Logo + Title */}
           <a
-            href="#home"
+            href={getPagePath('home', uiLang)}
             onClick={(event) => {
               event.preventDefault();
               navigateToPage('home');
@@ -445,7 +439,7 @@ export const GetAQuran = () => {
           {/* Navigation Controls */}
           <div className="flex shrink-0 items-center gap-2 sm:gap-4">
             <a
-              href="#support-mission"
+              href={getPagePath('support-mission', uiLang)}
               onClick={(event) => {
                 event.preventDefault();
                 navigateToPage('support-mission');
@@ -458,7 +452,7 @@ export const GetAQuran = () => {
             </a>
 
             <a
-              href="#about-us"
+              href={getPagePath('about-us', uiLang)}
               onClick={(event) => {
                 event.preventDefault();
                 navigateToPage('about-us');
@@ -470,7 +464,7 @@ export const GetAQuran = () => {
               {t.navAbout}
             </a>
 
-            {/* Language Switcher Pill (Persisted in localStorage) */}
+            {/* Language Switcher Pill */}
             <div
               role="group"
               aria-label="Language selector"
@@ -479,10 +473,7 @@ export const GetAQuran = () => {
             >
               <button
                 type="button"
-                onClick={() => {
-                  setUiLang('en');
-                  changeFormLanguage('en');
-                }}
+                onClick={() => changeLanguage('en')}
                 aria-pressed={uiLang === 'en'}
                 className={`rounded-lg px-2.5 py-1 font-['Plus_Jakarta_Sans',sans-serif] text-[11px] font-semibold transition-all sm:px-3 sm:text-xs ${
                   uiLang === 'en'
@@ -494,10 +485,7 @@ export const GetAQuran = () => {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setUiLang('ur');
-                  changeFormLanguage('ur');
-                }}
+                onClick={() => changeLanguage('ur')}
                 aria-pressed={uiLang === 'ur'}
                 className={`rounded-lg px-2.5 py-1 font-['Amiri',serif] text-xs font-bold leading-none transition-all sm:px-3 sm:text-sm ${
                   uiLang === 'ur'
@@ -567,7 +555,7 @@ export const GetAQuran = () => {
           <div className="border-t border-[#E5DEC9] bg-[#FAF7F0] px-4 py-4 shadow-md sm:hidden">
             <div className="flex flex-col gap-2.5">
               <a
-                href="#support-mission"
+                href={getPagePath('support-mission', uiLang)}
                 onClick={(event) => {
                   event.preventDefault();
                   navigateToPage('support-mission');
@@ -579,7 +567,7 @@ export const GetAQuran = () => {
                 {t.navDonate}
               </a>
               <a
-                href="#about-us"
+                href={getPagePath('about-us', uiLang)}
                 onClick={(event) => {
                   event.preventDefault();
                   navigateToPage('about-us');
@@ -591,7 +579,7 @@ export const GetAQuran = () => {
                 {t.navAbout}
               </a>
               <a
-                href="#home"
+                href={getPagePath('home', uiLang)}
                 onClick={(event) => {
                   event.preventDefault();
                   navigateToPage('home');
@@ -626,7 +614,7 @@ export const GetAQuran = () => {
       </header>
 
       {currentPage === 'home' && (
-        <>
+        <main>
       {/* Hero Section */}
       <section
         id="top"
@@ -681,15 +669,18 @@ export const GetAQuran = () => {
           </p>
 
           <div className="mt-7 flex flex-col items-center justify-center gap-3.5 sm:mt-9 sm:flex-row sm:gap-4">
-            <button
-              type="button"
-              onClick={scrollToRequestForm}
+            <a
+              href={getPagePath('request', uiLang)}
+              onClick={(event) => {
+                event.preventDefault();
+                scrollToRequestForm();
+              }}
               className={`min-h-[48px] w-full rounded-xl bg-[#134E3A] px-7 py-3.5 font-semibold text-[#FAF7F0] shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#0E3B2C] hover:shadow-lg sm:w-auto sm:px-8 sm:py-4 ${
                 isUrdu ? 'text-base leading-relaxed' : 'text-sm sm:text-base'
               }`}
             >
               {t.heroPrimaryCta}
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -905,7 +896,7 @@ export const GetAQuran = () => {
         </div>
       </section>
 
-        </>
+        </main>
       )}
 
       {/* Main Request Section: Mushaf Card + Embedded Quran Request Form */}
@@ -938,7 +929,7 @@ export const GetAQuran = () => {
                     >
                       {t.formBadge}
                     </span>
-                    <h2
+                    <h1
                       className={`mt-0.5 font-bold ${
                         isUrdu
                           ? 'text-base leading-loose sm:text-xl'
@@ -946,7 +937,7 @@ export const GetAQuran = () => {
                       }`}
                     >
                       {t.formHeading}
-                    </h2>
+                    </h1>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
@@ -1045,6 +1036,7 @@ export const GetAQuran = () => {
 
       {/* Support the Mission / Sadaqah Jariyah + Integrated Donor Form */}
       {currentPage === 'support-mission' && (
+        <main>
         <section
         id="support-mission"
         className="scroll-mt-16 border-t border-[#E5DEC9] bg-[#F3EDE0]/60 py-12 sm:py-20"
@@ -1075,7 +1067,7 @@ export const GetAQuran = () => {
                     <span>{t.donateBadge}</span>
                   </div>
 
-                  <h2
+                  <h1
                     className={`font-bold text-[#134E3A] ${
                       isUrdu
                         ? 'text-xl leading-[2.1] sm:text-2xl sm:leading-[2.1]'
@@ -1083,7 +1075,7 @@ export const GetAQuran = () => {
                     }`}
                   >
                     {t.donateHeading}
-                  </h2>
+                  </h1>
 
                   <p
                     className={`mt-3 text-[#44403C] ${
@@ -1288,10 +1280,12 @@ export const GetAQuran = () => {
           </div>
         </div>
         </section>
+        </main>
       )}
 
       {/* About Us Section */}
       {currentPage === 'about-us' && (
+        <main>
         <section
         id="about-us"
         className="scroll-mt-16 border-t border-[#E5DEC9] bg-gradient-to-b from-[#FAF7F0] to-[#F3EDE0]/80 py-12 sm:py-20"
@@ -1316,7 +1310,7 @@ export const GetAQuran = () => {
               <span>{t.aboutBadge}</span>
             </div>
 
-            <h2
+            <h1
               className={`font-bold text-[#134E3A] ${
                 isUrdu
                   ? 'text-2xl leading-[2.1] sm:text-3xl sm:leading-[2.1]'
@@ -1324,7 +1318,7 @@ export const GetAQuran = () => {
               }`}
             >
               {t.aboutHeading}
-            </h2>
+            </h1>
 
             <p
               className={`mt-4 text-[#44403C] sm:mt-5 ${
@@ -1410,6 +1404,7 @@ export const GetAQuran = () => {
           </div>
         </div>
         </section>
+        </main>
       )}
 
       {/* Unified Footer */}
