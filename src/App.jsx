@@ -125,6 +125,8 @@ const UI_COPY = {
           'Removing financial and logistical barriers by packaging and delivering every Mushaf completely free of charge.',
       },
     ],
+    aboutSupport: 'For assistance, call',
+    footerSupport: 'Need assistance?',
     footerDesc:
       'Dedicated to delivering translated hardcopies of the Holy Quran to every seeker.',
     footerNote:
@@ -237,6 +239,8 @@ const UI_COPY = {
           'مالی اور ترسیلی رکاوٹوں کو ختم کرتے ہوئے ہر مصحف کو نہایت ادب کے ساتھ پیک کر کے بالکل مفت آپ تک پہنچایا جاتا ہے۔',
       },
     ],
+    aboutSupport: 'مدد کے لیے کال کریں',
+    footerSupport: 'مدد کی ضرورت ہو تو',
     footerDesc:
       'ہر طالبِ علم اور متلاشیِ حق تک ترجمہ شدہ قرآن پاک کے مطبوعہ نسخے پہنچانے کے لیے وقف۔',
     footerNote:
@@ -1329,6 +1333,21 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
             >
               {t.aboutLead}
             </p>
+
+            <p
+              className={`mt-5 text-[#57534E] ${
+                isUrdu ? 'text-sm leading-loose' : 'text-sm'
+              }`}
+            >
+              {t.aboutSupport}:{' '}
+              <a
+                href="tel:+923092919377"
+                className="font-bold text-[#134E3A] underline decoration-[#B68635]/60 underline-offset-4 transition-colors hover:text-[#8C6828]"
+                dir="ltr"
+              >
+                03092919377
+              </a>
+            </p>
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 md:grid-cols-3">
@@ -1453,6 +1472,17 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
               {t.footerNote}
             </p>
           )}
+
+          <a
+            href="tel:+923092919377"
+            className={`inline-flex min-h-11 items-center justify-center rounded-full border border-[#E6C786]/40 px-4 text-[#F3D999] transition-colors hover:border-[#E6C786] hover:bg-white/5 ${
+              isUrdu ? 'text-sm leading-loose' : 'text-sm'
+            }`}
+            dir="ltr"
+          >
+            <span className={isUrdu ? 'ml-2' : 'mr-2'}>{t.footerSupport}</span>
+            <span className="font-bold" dir="ltr">03092919377</span>
+          </a>
 
         </div>
       </footer>
