@@ -622,48 +622,59 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
       {/* Hero Section */}
       <section
         id="top"
-        className="hero-sandstorm relative overflow-hidden border-b border-[#E5DEC9] py-10 sm:py-16 lg:py-24"
+        className="hero-sandstorm relative overflow-hidden border-b border-[#E5DEC9] bg-[#071f15] py-14 text-[#FAF7F0] sm:py-20 lg:py-24"
       >
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="gq-hero-glow absolute -top-32 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-[#b08b4f]/25 blur-3xl" />
+          <span className="gq-hero-twinkle absolute left-[10%] top-[20%] h-1.5 w-1.5 rounded-full bg-amber-200" style={{ animationDelay: '0s' }} />
+          <span className="gq-hero-twinkle absolute left-[22%] top-[64%] h-1 w-1 rounded-full bg-amber-100" style={{ animationDelay: '0.7s' }} />
+          <span className="gq-hero-twinkle absolute right-[14%] top-[16%] h-1.5 w-1.5 rounded-full bg-amber-200" style={{ animationDelay: '1.2s' }} />
+          <span className="gq-hero-twinkle absolute right-[26%] top-[68%] h-1 w-1 rounded-full bg-amber-100" style={{ animationDelay: '1.8s' }} />
+          <span className="gq-hero-twinkle absolute left-[46%] top-[10%] h-1 w-1 rounded-full bg-amber-100" style={{ animationDelay: '2.3s' }} />
+          <svg className="gq-hero-float absolute -right-4 top-6 h-36 w-36 text-[#d4af6a]/25 sm:right-8 sm:h-52 sm:w-52" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+          <svg className="gq-hero-float absolute -left-6 bottom-4 h-24 w-24 text-[#d4af6a]/15 sm:h-32 sm:w-32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style={{ animationDelay: '1.5s' }}><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+        </div>
+
         <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          {/* <p
+          <p
             dir="rtl"
-            className="mb-3 font-['Amiri',serif] text-xl text-[#134E3A] sm:mb-4 sm:text-3xl"
+            className="gq-hero-fade-up gq-delay-1 mb-4 font-serif text-2xl text-amber-100 sm:mb-5 sm:text-3xl"
           >
             بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-          </p> */}
+          </p>
 
-          {/* <div
-            className={`mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-[#D8CCA8] bg-[#F3EDE0] px-3.5 py-1.5 font-semibold text-[#8C6828] sm:mb-6 sm:px-4 ${
+          <div
+            className={`gq-hero-fade-up gq-delay-2 mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-[#d4af6a]/40 bg-white/5 px-3.5 py-1.5 font-semibold text-amber-200 sm:mb-6 sm:px-4 ${
               isUrdu
                 ? 'text-xs leading-loose sm:text-sm'
                 : 'text-[11px] tracking-wide sm:text-xs sm:uppercase sm:tracking-wider'
             }`}
           >
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#134E3A]" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-amber-200" />
             {t.heroBadge.split(' • ').map((part, index) => (
               <span className="contents" key={part}>
                 {index > 0 && (
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#134E3A]" />
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-amber-200" />
                 )}
                 <span>{part}</span>
               </span>
             ))}
-          </div> */}
+          </div>
 
           <h1
-            className={`font-bold text-[#1C1917] ${
+            className={`gq-hero-fade-up gq-delay-3 font-bold text-[#FAF7F0] ${
               isUrdu
                 ? 'text-2xl leading-[2.15] sm:text-4xl sm:leading-[2.1] lg:text-5xl lg:leading-[2.1]'
                 : "font-['Lora',serif] text-[28px] leading-[1.25] tracking-tight sm:text-4xl lg:text-[52px]"
             }`}
           >
             {t.heroTitleBefore}
-            <span className="text-[#134E3A]">{t.heroTitleHighlight}</span>
+            <span className="gq-hero-shimmer">{t.heroTitleHighlight}</span>
             {t.heroTitleAfter}
           </h1>
 
           <p
-            className={`mx-auto mt-4 max-w-2xl text-[#57534E] sm:mt-6 ${
+            className={`gq-hero-fade-up gq-delay-4 mx-auto mt-4 max-w-2xl text-[#d8e2d5] sm:mt-6 ${
               isUrdu
                 ? 'text-sm leading-[2.2] sm:text-lg sm:leading-[2.2]'
                 : 'text-sm leading-relaxed sm:text-lg'
@@ -672,30 +683,41 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
             {t.heroSubtitle}
           </p>
 
-          <div className="mt-7 flex flex-col items-center justify-center gap-3.5 sm:mt-9 sm:flex-row sm:gap-4">
+          <div className="gq-hero-fade-up gq-delay-5 mt-7 flex flex-col items-center justify-center gap-3.5 sm:mt-9 sm:flex-row sm:gap-4">
             <a
               href={getPagePath('request', uiLang)}
               onClick={(event) => {
                 event.preventDefault();
                 scrollToRequestForm();
               }}
-              className={`min-h-[48px] w-full rounded-xl bg-[#134E3A] px-7 py-3.5 font-semibold text-[#FAF7F0] shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#0E3B2C] hover:shadow-lg sm:w-auto sm:px-8 sm:py-4 ${
+              className={`min-h-[48px] w-full rounded-xl bg-[#b08b4f] px-7 py-3.5 font-semibold text-white shadow-lg shadow-amber-900/30 transition-all hover:-translate-y-0.5 hover:bg-[#9b7a44] hover:shadow-xl sm:w-auto sm:px-8 sm:py-4 ${
                 isUrdu ? 'text-base leading-relaxed' : 'text-sm sm:text-base'
               }`}
             >
               {t.heroPrimaryCta}
+            </a>
+            <a
+              href={requestFormViewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`min-h-[48px] w-full rounded-xl border border-white/25 bg-white/5 px-7 py-3.5 font-semibold text-[#FAF7F0] backdrop-blur transition-all hover:-translate-y-0.5 hover:bg-white/10 sm:w-auto sm:px-8 sm:py-4 ${
+                isUrdu ? 'text-base leading-relaxed' : 'text-sm sm:text-base'
+              }`}
+            >
+              {t.heroSecondaryCta}
             </a>
           </div>
         </div>
       </section>
 
       {/* Trust & Simplicity Bar */}
-      {/* <section className="border-b border-[#E5DEC9] bg-[#F3EDE0]/70 py-6 sm:py-8">
+      <section className="border-b border-[#E5DEC9] bg-[#F3EDE0]/70 py-6 sm:py-8">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 sm:gap-6 sm:px-6 md:grid-cols-4 lg:px-8">
           {t.trustStats.map((stat, index) => (
             <div
               key={index}
-              className="rounded-2xl border border-[#E5DEC9]/80 bg-[#FAF7F0]/70 p-3.5 text-center sm:border-0 sm:bg-transparent sm:p-0"
+              className="gq-hero-fade-up rounded-2xl border border-[#E5DEC9]/80 bg-[#FAF7F0]/70 p-3.5 text-center sm:border-0 sm:bg-transparent sm:p-0"
+              style={{ animationDelay: `${0.15 + index * 0.12}s` }}
             >
               <p
                 className={`font-bold text-[#134E3A] ${
@@ -718,7 +740,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
             </div>
           ))}
         </div>
-      </section> */}
+      </section>
 
       {/* <section className="border-b border-[#E5DEC9] py-12 sm:py-16 lg:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 md:grid-cols-2 md:gap-12 lg:px-8">
