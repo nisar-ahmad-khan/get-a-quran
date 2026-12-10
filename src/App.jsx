@@ -700,38 +700,6 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
         </div>
       </section>
 
-      {/* Trust & Simplicity Bar */}
-      <section className="border-b border-[#d4af6a]/20 bg-[#0a2a1c] py-6 sm:py-8">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 sm:gap-6 sm:px-6 md:grid-cols-4 lg:px-8">
-          {t.trustStats.map((stat, index) => (
-            <div
-              key={index}
-              className="gq-hero-fade-up rounded-2xl border border-white/10 bg-white/5 p-3.5 text-center sm:p-4"
-              style={{ animationDelay: `${0.15 + index * 0.12}s` }}
-            >
-              <p
-                className={`font-bold text-amber-200 ${
-                  isUrdu
-                    ? 'text-lg leading-loose sm:text-2xl'
-                    : "font-['Lora',serif] text-xl sm:text-2xl lg:text-3xl"
-                }`}
-              >
-                {stat.value}
-              </p>
-              <p
-                className={`mt-1 font-medium text-[#d8e2d5] ${
-                  isUrdu
-                    ? 'text-[11px] leading-loose sm:text-xs'
-                    : 'text-[11px] uppercase tracking-wider sm:text-xs'
-                }`}
-              >
-                {stat.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* <section className="border-b border-white/10 py-12 sm:py-16 lg:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 md:grid-cols-2 md:gap-12 lg:px-8">
           <div>
