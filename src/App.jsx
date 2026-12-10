@@ -636,24 +636,6 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
         </div>
 
         <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <div
-            className={`gq-hero-fade-up gq-delay-2 mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-[#d4af6a]/40 bg-white/5 px-3.5 py-1.5 font-semibold text-amber-200 sm:mb-6 sm:px-4 ${
-              isUrdu
-                ? 'text-xs leading-loose sm:text-sm'
-                : 'text-[11px] tracking-wide sm:text-xs sm:uppercase sm:tracking-wider'
-            }`}
-          >
-            <span className="h-2 w-2 shrink-0 rounded-full bg-amber-200" />
-            {t.heroBadge.split(' • ').map((part, index) => (
-              <span className="contents" key={part}>
-                {index > 0 && (
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-amber-200" />
-                )}
-                <span>{part}</span>
-              </span>
-            ))}
-          </div>
-
           <h1
             className={`gq-hero-fade-up gq-delay-3 font-bold text-[#FAF7F0] ${
               isUrdu
