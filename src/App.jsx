@@ -1449,13 +1449,6 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
             </nav>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
-                href="tel:+923092919377"
-                dir="ltr"
-                className="text-sm font-semibold text-amber-200 transition-colors hover:text-[#f3d9a4]"
-              >
-                03092919377
-              </a>
-              <a
                 href="https://wa.me/923092919377"
                 target="_blank"
                 rel="noopener noreferrer"
