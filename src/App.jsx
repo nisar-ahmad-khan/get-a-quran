@@ -636,13 +636,6 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
         </div>
 
         <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <p
-            dir="rtl"
-            className="gq-hero-fade-up gq-delay-1 mb-4 font-serif text-2xl text-amber-100 sm:mb-5 sm:text-3xl"
-          >
-            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-          </p>
-
           <div
             className={`gq-hero-fade-up gq-delay-2 mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-[#d4af6a]/40 bg-white/5 px-3.5 py-1.5 font-semibold text-amber-200 sm:mb-6 sm:px-4 ${
               isUrdu
