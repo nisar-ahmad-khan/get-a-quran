@@ -412,14 +412,14 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
   return (
     <div
       dir={isUrdu ? 'rtl' : 'ltr'}
-      className={`min-h-screen overflow-x-hidden bg-[#FAF7F0] text-[#1C1917] selection:bg-[#134E3A] selection:text-[#FAF7F0] ${
+      className={`min-h-screen overflow-x-hidden bg-[#071f15] text-[#FAF7F0] selection:bg-[#b08b4f] selection:text-white ${
         isUrdu
           ? "font-['Noto_Nastaliq_Urdu','Amiri',serif]"
           : "font-['Plus_Jakarta_Sans',sans-serif]"
       }`}
     >
       {/* Sticky Navigation */}
-      <header className="sticky top-0 z-40 border-b border-[#E5DEC9] bg-[#FAF7F0]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#d4af6a]/25 bg-[#071f15]/95 backdrop-blur-md">
         <div dir="ltr" className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3.5 py-3 sm:gap-3 sm:px-6 sm:py-3.5 lg:px-8">
           {/* Brand Logo + Title */}
           <a
@@ -448,7 +448,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                 event.preventDefault();
                 navigateToPage('support-mission');
               }}
-              className={`hidden items-center justify-center rounded-xl border border-[#D8CCA8] bg-[#F3EDE0] px-3 py-2 font-semibold text-[#57534E] shadow-sm transition-colors hover:border-[#B68635] hover:bg-[#E5DEC9] hover:text-[#134E3A] md:inline-flex ${
+              className={`hidden items-center justify-center rounded-xl border border-white/15 bg-white/5 px-3 py-2 font-semibold text-[#d8e2d5] shadow-sm transition-colors hover:border-[#d4af6a]/50 hover:bg-white/10 hover:text-amber-200 md:inline-flex ${
                 isUrdu ? 'text-sm leading-normal' : 'text-sm'
               }`}
             >
@@ -461,7 +461,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                 event.preventDefault();
                 navigateToPage('about-us');
               }}
-              className={`hidden items-center justify-center rounded-xl border border-[#D8CCA8] bg-[#F3EDE0] px-3 py-2 font-semibold text-[#57534E] shadow-sm transition-colors hover:border-[#B68635] hover:bg-[#E5DEC9] hover:text-[#134E3A] md:inline-flex ${
+              className={`hidden items-center justify-center rounded-xl border border-white/15 bg-white/5 px-3 py-2 font-semibold text-[#d8e2d5] shadow-sm transition-colors hover:border-[#d4af6a]/50 hover:bg-white/10 hover:text-amber-200 md:inline-flex ${
                 isUrdu ? 'text-sm leading-normal' : 'text-sm'
               }`}
             >
@@ -473,7 +473,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
               role="group"
               aria-label="Language selector"
               dir="ltr"
-              className="inline-flex items-center rounded-xl border border-[#D8CCA8] bg-[#F3EDE0] p-0.5 sm:p-1"
+              className="inline-flex items-center rounded-xl border border-white/15 bg-white/5 p-0.5 sm:p-1"
             >
               <button
                 type="button"
@@ -481,8 +481,8 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                 aria-pressed={uiLang === 'en'}
                 className={`rounded-lg px-2.5 py-1 font-['Plus_Jakarta_Sans',sans-serif] text-[11px] font-semibold transition-all sm:px-3 sm:text-xs ${
                   uiLang === 'en'
-                    ? 'bg-[#134E3A] text-[#FAF7F0] shadow-sm'
-                    : 'text-[#57534E] hover:text-[#1C1917]'
+                    ? 'bg-[#b08b4f] text-white shadow-sm'
+                    : 'text-[#d8e2d5] hover:text-[#FAF7F0]'
                 }`}
               >
                 English
@@ -493,8 +493,8 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                 aria-pressed={uiLang === 'ur'}
                 className={`rounded-lg px-2.5 py-1 font-['Amiri',serif] text-xs font-bold leading-none transition-all sm:px-3 sm:text-sm ${
                   uiLang === 'ur'
-                    ? 'bg-[#134E3A] text-[#FAF7F0] shadow-sm'
-                    : 'text-[#57534E] hover:text-[#1C1917]'
+                    ? 'bg-[#b08b4f] text-white shadow-sm'
+                    : 'text-[#d8e2d5] hover:text-[#FAF7F0]'
                 }`}
               >
                 اردو
@@ -505,7 +505,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
             {/* <button
               type="button"
               onClick={scrollToRequestForm}
-              className={`hidden items-center gap-2 rounded-full bg-[#134E3A] px-4 py-2.5 font-semibold text-[#FAF7F0] shadow-sm transition-all hover:bg-[#0E3B2C] hover:shadow focus:outline-none focus:ring-2 focus:ring-[#B68635] focus:ring-offset-2 focus:ring-offset-[#FAF7F0] sm:inline-flex sm:px-5 ${
+              className={`hidden items-center gap-2 rounded-full bg-[#134E3A] px-4 py-2.5 font-semibold text-[#FAF7F0] shadow-sm transition-all hover:bg-[#9b7a44] hover:shadow focus:outline-none focus:ring-2 focus:ring-[#B68635] focus:ring-offset-2 focus:ring-offset-[#FAF7F0] sm:inline-flex sm:px-5 ${
                 isUrdu ? 'text-sm leading-normal' : 'text-sm'
               }`}
             >
@@ -527,7 +527,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#D8CCA8] bg-[#F3EDE0] text-[#134E3A] transition-colors hover:bg-[#E5DEC9] sm:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-[#FAF7F0] transition-colors hover:bg-white/10 sm:hidden"
             >
               {mobileMenuOpen ? (
                 <svg
@@ -556,7 +556,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
 
         {/* Mobile Dropdown Drawer */}
         {mobileMenuOpen && (
-          <div className="border-t border-[#E5DEC9] bg-[#FAF7F0] px-4 py-4 shadow-md sm:hidden">
+          <div className="border-t border-white/10 bg-[#0a2a1c] px-4 py-4 shadow-md sm:hidden">
             <div className="flex flex-col gap-2.5">
               <a
                 href={getPagePath('support-mission', uiLang)}
@@ -564,7 +564,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                   event.preventDefault();
                   navigateToPage('support-mission');
                 }}
-                className={`rounded-xl px-3 py-2 font-semibold text-[#1C1917] transition-colors hover:bg-[#F3EDE0] ${
+                className={`rounded-xl px-3 py-2 font-semibold text-[#FAF7F0] transition-colors hover:bg-white/5 ${
                   isUrdu ? 'text-sm leading-loose' : 'text-sm'
                 }`}
               >
@@ -576,7 +576,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                   event.preventDefault();
                   navigateToPage('about-us');
                 }}
-                className={`rounded-xl px-3 py-2 font-semibold text-[#1C1917] transition-colors hover:bg-[#F3EDE0] ${
+                className={`rounded-xl px-3 py-2 font-semibold text-[#FAF7F0] transition-colors hover:bg-white/5 ${
                   isUrdu ? 'text-sm leading-loose' : 'text-sm'
                 }`}
               >
@@ -588,7 +588,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                   event.preventDefault();
                   navigateToPage('home');
                 }}
-                className={`rounded-xl px-3 py-2 font-semibold text-[#1C1917] transition-colors hover:bg-[#F3EDE0] ${
+                className={`rounded-xl px-3 py-2 font-semibold text-[#FAF7F0] transition-colors hover:bg-white/5 ${
                   isUrdu ? 'text-sm leading-loose' : 'text-sm'
                 }`}
               >
@@ -622,7 +622,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
       {/* Hero Section */}
       <section
         id="top"
-        className="hero-sandstorm relative overflow-hidden border-b border-[#E5DEC9] bg-[#071f15] py-14 text-[#FAF7F0] sm:py-20 lg:py-24"
+        className="hero-sandstorm relative overflow-hidden border-b border-white/10 bg-[#071f15] py-14 text-[#FAF7F0] sm:py-20 lg:py-24"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="gq-hero-glow absolute -top-32 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-[#b08b4f]/25 blur-3xl" />
@@ -696,31 +696,21 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
             >
               {t.heroPrimaryCta}
             </a>
-            <a
-              href={requestFormViewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`min-h-[48px] w-full rounded-xl border border-white/25 bg-white/5 px-7 py-3.5 font-semibold text-[#FAF7F0] backdrop-blur transition-all hover:-translate-y-0.5 hover:bg-white/10 sm:w-auto sm:px-8 sm:py-4 ${
-                isUrdu ? 'text-base leading-relaxed' : 'text-sm sm:text-base'
-              }`}
-            >
-              {t.heroSecondaryCta}
-            </a>
           </div>
         </div>
       </section>
 
       {/* Trust & Simplicity Bar */}
-      <section className="border-b border-[#E5DEC9] bg-[#F3EDE0]/70 py-6 sm:py-8">
+      <section className="border-b border-[#d4af6a]/20 bg-[#0a2a1c] py-6 sm:py-8">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 sm:gap-6 sm:px-6 md:grid-cols-4 lg:px-8">
           {t.trustStats.map((stat, index) => (
             <div
               key={index}
-              className="gq-hero-fade-up rounded-2xl border border-[#E5DEC9]/80 bg-[#FAF7F0]/70 p-3.5 text-center sm:border-0 sm:bg-transparent sm:p-0"
+              className="gq-hero-fade-up rounded-2xl border border-white/10 bg-white/5 p-3.5 text-center sm:p-4"
               style={{ animationDelay: `${0.15 + index * 0.12}s` }}
             >
               <p
-                className={`font-bold text-[#134E3A] ${
+                className={`font-bold text-amber-200 ${
                   isUrdu
                     ? 'text-lg leading-loose sm:text-2xl'
                     : "font-['Lora',serif] text-xl sm:text-2xl lg:text-3xl"
@@ -729,7 +719,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                 {stat.value}
               </p>
               <p
-                className={`mt-1 font-medium text-[#57534E] ${
+                className={`mt-1 font-medium text-[#d8e2d5] ${
                   isUrdu
                     ? 'text-[11px] leading-loose sm:text-xs'
                     : 'text-[11px] uppercase tracking-wider sm:text-xs'
@@ -742,18 +732,18 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
         </div>
       </section>
 
-      {/* <section className="border-b border-[#E5DEC9] py-12 sm:py-16 lg:py-20">
+      {/* <section className="border-b border-white/10 py-12 sm:py-16 lg:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 md:grid-cols-2 md:gap-12 lg:px-8">
           <div>
             <p
-              className={`mb-3 font-semibold text-[#8C6828] ${
+              className={`mb-3 font-semibold text-amber-200 ${
                 isUrdu ? 'text-sm leading-loose' : 'text-xs uppercase tracking-widest'
               }`}
             >
               {t.homeOfferBadge}
             </p>
             <h2
-              className={`font-bold text-[#134E3A] ${
+              className={`font-bold text-[#FAF7F0] ${
                 isUrdu
                   ? 'text-2xl leading-[2.1] sm:text-3xl'
                   : "font-['Lora',serif] text-2xl tracking-tight sm:text-3xl"
@@ -762,7 +752,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
               {t.homeOfferHeading}
             </h2>
             <p
-              className={`mt-4 text-[#57534E] ${
+              className={`mt-4 text-[#d8e2d5] ${
                 isUrdu ? 'text-sm leading-[2.2] sm:text-base' : 'text-sm leading-relaxed sm:text-base'
               }`}
             >
@@ -772,11 +762,11 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
               {t.homeOfferPoints.map((point) => (
                 <li
                   key={point}
-                  className={`flex items-start gap-3 text-[#44403C] ${
+                  className={`flex items-start gap-3 text-[#d8e2d5] ${
                     isUrdu ? 'text-sm leading-[2.1]' : 'text-sm'
                   }`}
                 >
-                  <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#134E3A] text-[#E6C786]">
+                  <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#b08b4f] text-white">
                     <svg
                       className="h-3 w-3"
                       fill="none"
@@ -794,7 +784,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
             <button
               type="button"
               onClick={scrollToRequestForm}
-              className={`mt-7 inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#134E3A] px-6 py-3 font-semibold text-[#FAF7F0] shadow-sm transition-colors hover:bg-[#0E3B2C] ${
+              className={`mt-7 inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#134E3A] px-6 py-3 font-semibold text-[#FAF7F0] shadow-sm transition-colors hover:bg-[#9b7a44] ${
                 isUrdu ? 'text-sm leading-loose' : 'text-sm'
               }`}
             >
@@ -802,7 +792,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
             </button>
           </div>
 
-          <div className="rounded-3xl border border-[#DFD6BE] bg-[#F3EDE0] p-5 shadow-sm sm:p-8">
+          <div className="rounded-3xl border border-white/10 bg-white/5 p-5 shadow-sm sm:p-8">
             <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
               <div className="relative w-40 shrink-0 rounded-r-2xl rounded-l-md border-2 border-[#B68635] bg-gradient-to-br from-[#165943] via-[#134E3A] to-[#0B3124] p-3.5 text-center text-[#FAF7F0] shadow-xl sm:w-44">
                 <div className="absolute inset-y-0 left-0 w-2.5 border-r border-[#B68635]/50 bg-[#0A291E]" />
@@ -832,21 +822,21 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
               </div>
               <div className="text-center sm:text-start">
                 <h3
-                  className={`font-bold text-[#1C1917] ${
+                  className={`font-bold text-[#FAF7F0] ${
                     isUrdu ? 'text-base leading-loose' : "font-['Lora',serif] text-lg"
                   }`}
                 >
                   {t.editionTitle}
                 </h3>
                 <p
-                  className={`mt-2 font-semibold text-[#134E3A] ${
+                  className={`mt-2 font-semibold text-[#FAF7F0] ${
                     isUrdu ? 'text-xs leading-loose' : 'text-xs'
                   }`}
                 >
                   {t.editionSize}
                 </p>
                 <p
-                  className={`mt-3 text-[#57534E] ${
+                  className={`mt-3 text-[#d8e2d5] ${
                     isUrdu ? 'text-sm leading-[2.1]' : 'text-sm leading-relaxed'
                   }`}
                 >
@@ -854,18 +844,18 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                 </p>
               </div>
             </div>
-            <div className="mt-6 rounded-2xl border border-[#E5DEC9] bg-[#FAF7F0] p-4 text-center">
+            <div className="mt-6 rounded-2xl border border-white/10 bg-[#0e3d2a] p-4 text-center">
               <p
-                className={`mb-1 font-semibold text-[#8C6828] ${
+                className={`mb-1 font-semibold text-amber-200 ${
                   isUrdu ? 'text-xs leading-loose' : 'text-[10px] uppercase tracking-wider'
                 }`}
               >
                 {t.insideSampleHeader}
               </p>
-              <p dir="rtl" className="font-['Amiri',serif] text-xl leading-loose text-[#1C1917]">
+              <p dir="rtl" className="font-['Amiri',serif] text-xl leading-loose text-[#FAF7F0]">
                 بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾
               </p>
-              <p dir="rtl" className="font-['Amiri',serif] text-sm leading-loose text-[#44403C]">
+              <p dir="rtl" className="font-['Amiri',serif] text-sm leading-loose text-[#d8e2d5]">
                 شروع اللہ کے نام سے جو بڑا مہربان نہایت رحم والا ہے
               </p>
             </div>
@@ -873,11 +863,11 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
         </div>
       </section> */}
 
-      <section className="bg-[#FAF7F0]/60 py-12 sm:py-16">
+      <section className="bg-[#071f15] py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2
-              className={`font-bold text-[#134E3A] ${
+              className={`font-bold text-[#FAF7F0] ${
                 isUrdu
                   ? 'text-2xl leading-[2.1] sm:text-3xl'
                   : "font-['Lora',serif] text-2xl tracking-tight sm:text-3xl"
@@ -886,7 +876,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
               {t.homeProcessHeading}
             </h2>
             <p
-              className={`mt-3 text-[#57534E] ${
+              className={`mt-3 text-[#d8e2d5] ${
                 isUrdu ? 'text-sm leading-[2.1]' : 'text-sm leading-relaxed sm:text-base'
               }`}
             >
@@ -897,20 +887,20 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
             {t.homeSteps.map((step, index) => (
               <article
                 key={step.title}
-                className="gold-card overflow-hidden rounded-2xl border border-[#DFD6BE] bg-[#FAF7F0] p-5 shadow-sm sm:p-6"
+                className="gold-card overflow-hidden rounded-2xl border border-white/10 bg-[#0e3d2a] p-5 shadow-sm sm:p-6"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#134E3A] font-['Lora',serif] text-lg font-bold text-[#E6C786]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#b08b4f] font-['Lora',serif] text-lg font-bold text-white">
                   {index + 1}
                 </span>
                 <h3
-                  className={`mt-4 font-bold text-[#1C1917] ${
+                  className={`mt-4 font-bold text-[#FAF7F0] ${
                     isUrdu ? 'text-base leading-loose' : "font-['Lora',serif] text-lg"
                   }`}
                 >
                   {step.title}
                 </h3>
                 <p
-                  className={`mt-2 text-[#57534E] ${
+                  className={`mt-2 text-[#d8e2d5] ${
                     isUrdu ? 'text-sm leading-[2.1]' : 'text-sm leading-relaxed'
                   }`}
                 >
@@ -940,12 +930,12 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
             <div
               className={`gold-card overflow-hidden rounded-3xl border bg-white shadow-sm transition-all duration-500 ${
                 highlightForm
-                  ? 'border-[#134E3A] ring-4 ring-[#134E3A]/15'
-                  : 'border-[#E5DEC9]'
+                  ? 'border-[#b08b4f] ring-4 ring-[#b08b4f]/20'
+                  : 'border-white/10'
               }`}
             >
               {/* Emerald & Gold Header Bar */}
-              <div className="border-b border-[#E5DEC9] bg-[#134E3A] px-4 py-4 text-[#FAF7F0] sm:px-8 sm:py-5">
+              <div className="border-b border-white/10 bg-[#0c3524] px-4 py-4 text-[#FAF7F0] sm:px-8 sm:py-5">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <span
@@ -981,7 +971,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                       href={requestFormViewUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#E6C786] px-3.5 py-1.5 font-bold text-[#134E3A] transition-colors hover:bg-[#F3D999] sm:min-h-0 sm:flex-initial ${
+                      className={`inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#b08b4f] px-3.5 py-1.5 font-bold text-white transition-colors hover:bg-[#9b7a44] sm:min-h-0 sm:flex-initial ${
                         isUrdu ? 'text-xs leading-relaxed' : 'text-xs'
                       }`}
                     >
@@ -1007,17 +997,17 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
               {/* Embedded Google Form Container */}
               <div className="relative bg-white">
                 {isFormLoading && (
-                  <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#FAF7F0]/90 p-6 text-center sm:p-8">
-                    <div className="h-9 w-9 animate-spin rounded-full border-4 border-[#D8CCA8] border-t-[#134E3A]" />
+                  <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#071f15]/95 p-6 text-center sm:p-8">
+                    <div className="h-9 w-9 animate-spin rounded-full border-4 border-white/15 border-t-amber-200" />
                     <p
-                      className={`mt-4 font-semibold text-[#134E3A] ${
+                      className={`mt-4 font-semibold text-[#FAF7F0] ${
                         isUrdu ? 'text-base leading-loose' : "font-['Lora',serif] text-base"
                       }`}
                     >
                       {t.loadingTitle}
                     </p>
                     <p
-                      className={`mt-1 text-[#57534E] ${
+                      className={`mt-1 text-[#d8e2d5] ${
                         isUrdu ? 'text-xs leading-loose' : 'text-xs'
                       }`}
                     >
@@ -1026,7 +1016,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                         href={requestFormViewUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold text-[#134E3A] underline"
+                        className="font-semibold text-amber-200 underline"
                       >
                         {t.loadingFallbackLink}
                       </a>
@@ -1048,7 +1038,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
 
               {/* Footer Note inside Form Card */}
               <div
-                className={`border-t border-[#F3EDE0] bg-[#FAF7F0] px-4 py-3.5 text-center text-[#78716C] sm:px-6 sm:py-4 ${
+                className={`border-t border-white/10 bg-[#0a2a1c] px-4 py-3.5 text-center text-[#a8bfae] sm:px-6 sm:py-4 ${
                   isUrdu ? 'text-xs leading-loose' : 'text-xs'
                 }`}
               >
@@ -1065,13 +1055,13 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
         <main>
         <section
         id="support-mission"
-        className="scroll-mt-16 border-t border-[#E5DEC9] bg-[#F3EDE0]/60 py-12 sm:py-20"
+        className="scroll-mt-16 border-t border-[#d4af6a]/20 bg-[#0a2a1c] py-12 sm:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
             {/* Left Column: Illustration + Sadaqah Jariyah Message */}
             <div className="lg:col-span-5 lg:sticky lg:top-24">
-              <div className="gold-card overflow-hidden rounded-3xl border border-[#DFD6BE] bg-[#FAF7F0] shadow-sm">
+              <div className="gold-card overflow-hidden rounded-3xl border border-white/10 bg-[#0e3d2a] shadow-sm">
                 <div className="aspect-[16/10] w-full overflow-hidden bg-[#134E3A]">
                   <img
                     src={DonateMissionImg}
@@ -1083,18 +1073,18 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
 
                 <div className="p-5 sm:p-7">
                   <div
-                    className={`mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#D8CCA8] bg-[#F3EDE0] px-3.5 py-1.5 font-semibold text-[#8C6828] ${
+                    className={`mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#d4af6a]/40 bg-white/5 px-3.5 py-1.5 font-semibold text-amber-200 ${
                       isUrdu
                         ? 'text-xs leading-loose sm:text-sm'
                         : 'text-[11px] uppercase tracking-widest'
                     }`}
                   >
-                    <span className="h-2 w-2 rounded-full bg-[#134E3A]" />
+                    <span className="h-2 w-2 rounded-full bg-amber-200" />
                     <span>{t.donateBadge}</span>
                   </div>
 
                   <h1
-                    className={`font-bold text-[#134E3A] ${
+                    className={`font-bold text-[#FAF7F0] ${
                       isUrdu
                         ? 'text-xl leading-[2.1] sm:text-2xl sm:leading-[2.1]'
                         : "font-['Lora',serif] text-2xl tracking-tight sm:text-3xl"
@@ -1104,7 +1094,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                   </h1>
 
                   <p
-                    className={`mt-3 text-[#44403C] ${
+                    className={`mt-3 text-[#d8e2d5] ${
                       isUrdu
                         ? 'text-sm leading-[2.2]'
                         : 'text-xs leading-relaxed sm:text-sm'
@@ -1114,16 +1104,16 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                   </p>
 
                   {/* Hadith Quote Box */}
-                  <blockquote className="mt-4 rounded-2xl border-s-4 border-[#B68635] bg-[#F3EDE0]/85 p-3.5 sm:p-4">
+                  <blockquote className="mt-4 rounded-2xl border-s-4 border-[#b08b4f]/60 bg-white/5 p-3.5 sm:p-4">
                     <p
-                      className={`italic text-[#1C1917] ${
+                      className={`italic text-[#FAF7F0] ${
                         isUrdu ? 'text-xs leading-[2.1] sm:text-sm' : 'text-xs leading-relaxed'
                       }`}
                     >
                       {t.donateHadith}
                     </p>
                     <footer
-                      className={`mt-1.5 font-semibold text-[#8C6828] ${
+                      className={`mt-1.5 font-semibold text-amber-200 ${
                         isUrdu ? 'text-xs leading-loose' : 'text-[11px]'
                       }`}
                     >
@@ -1136,11 +1126,11 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                     {t.donateHighlights.map((item, idx) => (
                       <li
                         key={idx}
-                        className={`flex items-start gap-2.5 text-[#57534E] ${
+                        className={`flex items-start gap-2.5 text-[#d8e2d5] ${
                           isUrdu ? 'text-xs leading-[2.1] sm:text-sm' : 'text-xs sm:text-sm'
                         }`}
                       >
-                        <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#134E3A] text-[#E6C786]">
+                        <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#b08b4f] text-white">
                           <svg
                             className="h-2.5 w-2.5"
                             fill="none"
@@ -1161,7 +1151,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                     <button
                       type="button"
                       onClick={scrollToDonorForm}
-                      className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#134E3A] px-5 py-2.5 font-semibold text-[#FAF7F0] shadow-sm transition-colors hover:bg-[#0E3B2C] lg:hidden ${
+                      className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#b08b4f] px-5 py-2.5 font-semibold text-white shadow-sm transition-colors hover:bg-[#9b7a44] lg:hidden ${
                         isUrdu ? 'text-xs leading-relaxed' : 'text-xs sm:text-sm'
                       }`}
                     >
@@ -1171,7 +1161,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                     <button
                       type="button"
                       onClick={handleShareMission}
-                      className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-[#B68635] bg-[#F3EDE0] px-5 py-2.5 font-semibold text-[#134E3A] transition-colors hover:bg-[#E5DEC9] ${
+                      className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-5 py-2.5 font-semibold text-[#FAF7F0] transition-colors hover:bg-white/10 ${
                         isUrdu ? 'text-xs leading-relaxed' : 'text-xs sm:text-sm'
                       }`}
                     >
@@ -1187,12 +1177,12 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
               <div
                 className={`gold-card overflow-hidden rounded-3xl border bg-white shadow-sm transition-all duration-500 ${
                   highlightDonorForm
-                    ? 'border-[#134E3A] ring-4 ring-[#134E3A]/15'
-                    : 'border-[#E5DEC9]'
+                    ? 'border-[#b08b4f] ring-4 ring-[#b08b4f]/20'
+                    : 'border-white/10'
                 }`}
               >
                 {/* Emerald & Gold Header Bar */}
-                <div className="border-b border-[#E5DEC9] bg-[#134E3A] px-4 py-4 text-[#FAF7F0] sm:px-8 sm:py-5">
+                <div className="border-b border-white/10 bg-[#0c3524] px-4 py-4 text-[#FAF7F0] sm:px-8 sm:py-5">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <span
@@ -1228,7 +1218,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                         href={donorFormViewUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#E6C786] px-3.5 py-1.5 font-bold text-[#134E3A] transition-colors hover:bg-[#F3D999] sm:min-h-0 sm:flex-initial ${
+                        className={`inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#b08b4f] px-3.5 py-1.5 font-bold text-white transition-colors hover:bg-[#9b7a44] sm:min-h-0 sm:flex-initial ${
                           isUrdu ? 'text-xs leading-relaxed' : 'text-xs'
                         }`}
                       >
@@ -1254,17 +1244,17 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                 {/* Embedded Donor Google Form Container */}
                 <div className="relative bg-white">
                   {isDonorFormLoading && (
-                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#FAF7F0]/90 p-6 text-center sm:p-8">
-                      <div className="h-9 w-9 animate-spin rounded-full border-4 border-[#D8CCA8] border-t-[#134E3A]" />
+                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#071f15]/95 p-6 text-center sm:p-8">
+                      <div className="h-9 w-9 animate-spin rounded-full border-4 border-white/15 border-t-amber-200" />
                       <p
-                        className={`mt-4 font-semibold text-[#134E3A] ${
+                        className={`mt-4 font-semibold text-[#FAF7F0] ${
                           isUrdu ? 'text-base leading-loose' : "font-['Lora',serif] text-base"
                         }`}
                       >
                         {t.donorLoadingTitle}
                       </p>
                       <p
-                        className={`mt-1 text-[#57534E] ${
+                        className={`mt-1 text-[#d8e2d5] ${
                           isUrdu ? 'text-xs leading-loose' : 'text-xs'
                         }`}
                       >
@@ -1273,7 +1263,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                           href={donorFormViewUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-semibold text-[#134E3A] underline"
+                          className="font-semibold text-amber-200 underline"
                         >
                           {t.loadingFallbackLink}
                         </a>
@@ -1295,7 +1285,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
 
                 {/* Footer Note inside Donor Form Card */}
                 <div
-                  className={`border-t border-[#F3EDE0] bg-[#FAF7F0] px-4 py-3.5 text-center text-[#78716C] sm:px-6 sm:py-4 ${
+                  className={`border-t border-white/10 bg-[#0a2a1c] px-4 py-3.5 text-center text-[#a8bfae] sm:px-6 sm:py-4 ${
                     isUrdu ? 'text-xs leading-loose' : 'text-xs'
                   }`}
                 >
@@ -1314,12 +1304,12 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
         <main>
         <section
         id="about-us"
-        className="scroll-mt-16 border-t border-[#E5DEC9] bg-gradient-to-b from-[#FAF7F0] to-[#F3EDE0]/80 py-12 sm:py-20"
+        className="scroll-mt-16 border-t border-[#d4af6a]/20 bg-gradient-to-b from-[#071f15] to-[#0a2a1c] py-12 sm:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             {/* Full Brand Crest Medallion */}
-            <div className="mx-auto mb-5 flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl border-2 border-[#B68635]/50 bg-[#F5F3E8] p-1.5 shadow-md sm:h-28 sm:w-28">
+            <div className="mx-auto mb-5 flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl border-2 border-[#d4af6a]/50 bg-white/5 p-1.5 shadow-md sm:h-28 sm:w-28">
               <img
                 src={Logo}
                 alt={t.brandName}
@@ -1328,7 +1318,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
             </div>
 
             <div
-              className={`mb-4 inline-flex items-center gap-2 rounded-full border border-[#D8CCA8] bg-[#FAF7F0] px-4 py-1.5 font-semibold text-[#8C6828] ${
+              className={`mb-4 inline-flex items-center gap-2 rounded-full border border-[#d4af6a]/40 bg-white/5 px-4 py-1.5 font-semibold text-amber-200 ${
                 isUrdu ? 'text-sm leading-loose' : 'text-xs uppercase tracking-widest'
               }`}
             >
@@ -1337,7 +1327,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
             </div>
 
             <h1
-              className={`font-bold text-[#134E3A] ${
+              className={`font-bold text-[#FAF7F0] ${
                 isUrdu
                   ? 'text-2xl leading-[2.1] sm:text-3xl sm:leading-[2.1]'
                   : "font-['Lora',serif] text-2xl tracking-tight sm:text-4xl"
@@ -1347,7 +1337,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
             </h1>
 
             <p
-              className={`mt-4 text-[#44403C] sm:mt-5 ${
+              className={`mt-4 text-[#d8e2d5] sm:mt-5 ${
                 isUrdu
                   ? 'text-sm leading-[2.2] sm:text-lg sm:leading-[2.2]'
                   : 'text-sm leading-relaxed sm:text-lg'
@@ -1357,14 +1347,14 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
             </p>
 
             <p
-              className={`mt-5 text-[#57534E] ${
+              className={`mt-5 text-[#d8e2d5] ${
                 isUrdu ? 'text-sm leading-loose' : 'text-sm'
               }`}
             >
               {t.aboutSupport}:{' '}
               <a
                 href="tel:+923092919377"
-                className="font-bold text-[#134E3A] underline decoration-[#B68635]/60 underline-offset-4 transition-colors hover:text-[#8C6828]"
+                className="font-bold text-amber-200 underline decoration-[#d4af6a]/60 underline-offset-4 transition-colors hover:text-[#f3d9a4]"
                 dir="ltr"
               >
                 03092919377
@@ -1376,9 +1366,9 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
             {t.aboutPillars.map((pillar, index) => (
               <div
                 key={index}
-                className="gold-card overflow-hidden rounded-2xl border border-[#DFD6BE] bg-[#FAF7F0] p-5 shadow-sm transition-colors hover:border-[#B68635] sm:p-6"
+                className="gold-card overflow-hidden rounded-2xl border border-white/10 bg-[#0e3d2a] p-5 shadow-sm transition-colors hover:border-[#d4af6a]/50 sm:p-6"
               >
-                <div className="mb-3.5 flex h-10 w-10 items-center justify-center rounded-xl bg-[#134E3A] text-[#E6C786] sm:mb-4">
+                <div className="mb-3.5 flex h-10 w-10 items-center justify-center rounded-xl bg-[#b08b4f] text-white sm:mb-4">
                   {index === 0 && (
                     <svg
                       className="h-5 w-5"
@@ -1427,14 +1417,14 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                 </div>
 
                 <h3
-                  className={`font-bold text-[#1C1917] ${
+                  className={`font-bold text-[#FAF7F0] ${
                     isUrdu ? 'text-base leading-loose' : "font-['Lora',serif] text-base sm:text-lg"
                   }`}
                 >
                   {pillar.title}
                 </h3>
                 <p
-                  className={`mt-2 text-[#57534E] ${
+                  className={`mt-2 text-[#d8e2d5] ${
                     isUrdu ? 'text-sm leading-[2.1]' : 'text-xs leading-relaxed sm:text-sm'
                   }`}
                 >
@@ -1449,7 +1439,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
       )}
 
       {/* Unified Footer */}
-      <footer className="border-t border-[#E6C786]/25 bg-[#134E3A] text-[#FAF7F0]">
+      <footer className="border-t border-[#d4af6a]/25 bg-[#071f15] text-[#FAF7F0]">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-4 py-8 text-center sm:px-6 md:grid-cols-[220px_minmax(0,1fr)_auto] md:text-start lg:px-8 lg:py-10">
           <div className="flex h-20 items-center justify-center bg-transparent md:h-24 lg:justify-start">
             <img
