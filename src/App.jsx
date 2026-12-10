@@ -1387,15 +1387,15 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
 
       {/* Unified Footer */}
       <footer className="border-t border-[#d4af6a]/25 bg-[#071f15] text-[#FAF7F0]">
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
           {/* Help CTA band */}
-          <div className="flex flex-col items-center gap-5 rounded-3xl border border-[#d4af6a]/30 bg-gradient-to-r from-[#0c3524] to-[#0e3d2a] p-6 text-center shadow-lg sm:p-8 md:flex-row md:justify-between md:text-start">
+          <div className="flex flex-col gap-4 rounded-3xl border border-[#d4af6a]/30 bg-gradient-to-r from-[#0c3524] to-[#0e3d2a] p-5 text-start shadow-lg sm:p-8 md:flex-row md:items-center md:justify-between md:gap-6">
             <div>
               <h2
                 className={`font-bold text-[#FAF7F0] ${
                   isUrdu
                     ? 'text-2xl leading-[2.1] sm:text-3xl'
-                    : "font-['Lora',serif] text-2xl tracking-tight sm:text-3xl"
+                    : "font-['Lora',serif] text-xl tracking-tight sm:text-2xl lg:text-3xl"
                 }`}
               >
                 {t.footerSupport}
@@ -1420,7 +1420,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${t.footerSupport} on WhatsApp`}
-              className={`inline-flex min-h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-full bg-[#b08b4f] px-7 py-3.5 font-semibold text-white shadow-lg shadow-amber-900/30 transition-all hover:-translate-y-0.5 hover:bg-[#9b7a44] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 ${
+              className={`inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-[#b08b4f] px-7 py-3.5 font-semibold text-white shadow-lg shadow-amber-900/30 transition-all hover:-translate-y-0.5 hover:bg-[#9b7a44] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 md:w-auto md:shrink-0 ${
                 isUrdu ? 'text-base leading-relaxed' : 'text-sm sm:text-base'
               }`}
             >
@@ -1437,14 +1437,14 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
           </div>
 
           {/* Main footer grid */}
-          <div className="mt-10 grid grid-cols-1 gap-10 text-center sm:grid-cols-2 sm:text-start lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-8 text-start lg:mt-10 lg:grid-cols-3 lg:gap-10">
             {/* Brand */}
-            <div className="flex flex-col items-center sm:items-start">
-              <div className="flex h-14 w-40 items-center justify-center bg-transparent sm:justify-start">
+            <div className="flex flex-col items-start">
+              <div className="flex h-14 w-44 items-center justify-start bg-transparent">
                 <img
                   src={Logo}
                   alt={t.brandName}
-                  className="h-full w-full object-contain object-center sm:object-left"
+                  className="h-full w-full object-contain object-left"
                 />
               </div>
               <p
@@ -1474,7 +1474,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
               >
                 {t.quickLinks}
               </h3>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 lg:grid-cols-1">
                 <li>
                   <a
                     href={getPagePath('home', uiLang)}
@@ -1535,7 +1535,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
             </nav>
 
             {/* Request CTA */}
-            <div className="flex flex-col items-center sm:items-start">
+            <div className="flex flex-col items-start">
               <h2
                 className={`font-bold text-[#F3D999] ${
                   isUrdu
@@ -1558,7 +1558,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
                   event.preventDefault();
                   scrollToRequestForm();
                 }}
-                className={`mt-5 inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/25 bg-white/5 px-7 py-3 font-semibold text-[#FAF7F0] transition-all hover:-translate-y-0.5 hover:bg-white/10 ${
+                className={`mt-5 inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-white/25 bg-white/5 px-7 py-3 font-semibold text-[#FAF7F0] transition-all hover:-translate-y-0.5 hover:bg-white/10 sm:w-auto ${
                   isUrdu ? 'text-sm leading-relaxed' : 'text-sm'
                 }`}
               >
@@ -1569,7 +1569,7 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
 
           {/* Bottom bar */}
           <div
-            className={`mt-10 border-t border-white/10 pt-6 text-center text-[#a8bfae] ${
+            className={`mt-8 border-t border-white/10 pt-6 text-center text-[#a8bfae] lg:mt-10 ${
               isUrdu ? 'text-xs leading-loose' : 'text-xs'
             }`}
           >
