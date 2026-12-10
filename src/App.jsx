@@ -1385,191 +1385,99 @@ export const GetAQuran = ({ initialPage, initialLang } = {}) => {
         </main>
       )}
 
-      {/* Unified Footer */}
+      {/* Minimal Footer */}
       <footer className="border-t border-[#d4af6a]/25 bg-[#071f15] text-[#FAF7F0]">
-        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-          {/* Help CTA band */}
-          <div className="flex flex-col gap-4 rounded-3xl border border-[#d4af6a]/30 bg-gradient-to-r from-[#0c3524] to-[#0e3d2a] p-5 text-start shadow-lg sm:p-8 md:flex-row md:items-center md:justify-between md:gap-6">
-            <div>
-              <h2
-                className={`font-bold text-[#FAF7F0] ${
-                  isUrdu
-                    ? 'text-2xl leading-[2.1] sm:text-3xl'
-                    : "font-['Lora',serif] text-xl tracking-tight sm:text-2xl lg:text-3xl"
-                }`}
-              >
-                {t.footerSupport}
-              </h2>
-              <p
-                className={`mt-2 text-[#d8e2d5] ${
-                  isUrdu ? 'text-sm leading-[2.1]' : 'text-sm sm:text-base'
-                }`}
-              >
-                {t.aboutSupport}:{' '}
-                <a
-                  href="tel:+923092919377"
-                  dir="ltr"
-                  className="font-semibold text-amber-200 underline decoration-[#d4af6a]/60 underline-offset-4 transition-colors hover:text-[#f3d9a4]"
-                >
-                  03092919377
-                </a>
-              </p>
-            </div>
-            <a
-              href="https://wa.me/923092919377"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${t.footerSupport} on WhatsApp`}
-              className={`inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-[#b08b4f] px-7 py-3.5 font-semibold text-white shadow-lg shadow-amber-900/30 transition-all hover:-translate-y-0.5 hover:bg-[#9b7a44] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 md:w-auto md:shrink-0 ${
-                isUrdu ? 'text-base leading-relaxed' : 'text-sm sm:text-base'
-              }`}
+        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:text-start">
+            <img
+              src={Logo}
+              alt={t.brandName}
+              className="h-10 w-auto object-contain"
+            />
+            <nav
+              aria-label={t.quickLinks}
+              className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
             >
-              <svg
-                className="h-5 w-5 shrink-0"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.064 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.711.226 1.358.194 1.87.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.45 4.437-9.884 9.89-9.884a9.82 9.82 0 0 1 6.988 2.898 9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.438 9.884-9.888 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.334.157 11.89c0 2.096.547 4.143 1.588 5.946L.057 24l6.304-1.654a11.89 11.89 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.334 11.893-11.89a11.82 11.82 0 0 0-3.478-8.416z" />
-              </svg>
-              <span>{t.chatOnWhatsApp}</span>
-            </a>
-          </div>
-
-          {/* Main footer grid */}
-          <div className="mt-8 grid grid-cols-1 gap-8 text-start lg:mt-10 lg:grid-cols-3 lg:gap-10">
-            {/* Brand */}
-            <div className="flex flex-col items-start">
-              <div className="flex h-14 w-44 items-center justify-start bg-transparent">
-                <img
-                  src={Logo}
-                  alt={t.brandName}
-                  className="h-full w-full object-contain object-left"
-                />
-              </div>
-              <p
-                className={`mt-3 font-semibold text-amber-200 ${
+              <a
+                href={getPagePath('home', uiLang)}
+                onClick={(event) => {
+                  event.preventDefault();
+                  navigateToPage('home');
+                }}
+                className={`text-[#d8e2d5] transition-colors hover:text-amber-200 ${
                   isUrdu ? 'text-sm leading-loose' : 'text-sm'
                 }`}
               >
-                {t.brandTagline}
-              </p>
-              <p
-                className={`mt-2 text-[#d8e2d5] ${
-                  isUrdu ? 'text-sm leading-[2.1]' : 'text-sm leading-relaxed'
+                {t.navHome}
+              </a>
+              <a
+                href={getPagePath('about-us', uiLang)}
+                onClick={(event) => {
+                  event.preventDefault();
+                  navigateToPage('about-us');
+                }}
+                className={`text-[#d8e2d5] transition-colors hover:text-amber-200 ${
+                  isUrdu ? 'text-sm leading-loose' : 'text-sm'
                 }`}
               >
-                {t.footerDesc}
-              </p>
-            </div>
-
-            {/* Quick links */}
-            <nav aria-label={t.quickLinks}>
-              <h3
-                className={`font-bold text-[#FAF7F0] ${
-                  isUrdu
-                    ? 'text-base leading-loose'
-                    : "font-['Lora',serif] text-base"
+                {t.navAbout}
+              </a>
+              <a
+                href={getPagePath('support-mission', uiLang)}
+                onClick={(event) => {
+                  event.preventDefault();
+                  navigateToPage('support-mission');
+                }}
+                className={`text-[#d8e2d5] transition-colors hover:text-amber-200 ${
+                  isUrdu ? 'text-sm leading-loose' : 'text-sm'
                 }`}
               >
-                {t.quickLinks}
-              </h3>
-              <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 lg:grid-cols-1">
-                <li>
-                  <a
-                    href={getPagePath('home', uiLang)}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      navigateToPage('home');
-                    }}
-                    className={`text-[#d8e2d5] transition-colors hover:text-amber-200 ${
-                      isUrdu ? 'text-sm leading-loose' : 'text-sm'
-                    }`}
-                  >
-                    {t.navHome}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={getPagePath('about-us', uiLang)}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      navigateToPage('about-us');
-                    }}
-                    className={`text-[#d8e2d5] transition-colors hover:text-amber-200 ${
-                      isUrdu ? 'text-sm leading-loose' : 'text-sm'
-                    }`}
-                  >
-                    {t.navAbout}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={getPagePath('support-mission', uiLang)}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      navigateToPage('support-mission');
-                    }}
-                    className={`text-[#d8e2d5] transition-colors hover:text-amber-200 ${
-                      isUrdu ? 'text-sm leading-loose' : 'text-sm'
-                    }`}
-                  >
-                    {t.navDonate}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={getPagePath('request', uiLang)}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      scrollToRequestForm();
-                    }}
-                    className={`text-[#d8e2d5] transition-colors hover:text-amber-200 ${
-                      isUrdu ? 'text-sm leading-loose' : 'text-sm'
-                    }`}
-                  >
-                    {t.navCta}
-                  </a>
-                </li>
-              </ul>
-            </nav>
-
-            {/* Request CTA */}
-            <div className="flex flex-col items-start">
-              <h2
-                className={`font-bold text-[#F3D999] ${
-                  isUrdu
-                    ? 'text-xl leading-[2.1] sm:text-2xl'
-                    : "font-['Lora',serif] text-2xl"
-                }`}
-              >
-                {t.homeCtaHeading}
-              </h2>
-              <p
-                className={`mt-2 text-[#d8e2d5] ${
-                  isUrdu ? 'text-sm leading-[2.1]' : 'text-sm leading-relaxed'
-                }`}
-              >
-                {t.homeCtaLead}
-              </p>
+                {t.navDonate}
+              </a>
               <a
                 href={getPagePath('request', uiLang)}
                 onClick={(event) => {
                   event.preventDefault();
                   scrollToRequestForm();
                 }}
-                className={`mt-5 inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-white/25 bg-white/5 px-7 py-3 font-semibold text-[#FAF7F0] transition-all hover:-translate-y-0.5 hover:bg-white/10 sm:w-auto ${
+                className={`text-[#d8e2d5] transition-colors hover:text-amber-200 ${
+                  isUrdu ? 'text-sm leading-loose' : 'text-sm'
+                }`}
+              >
+                {t.navCta}
+              </a>
+            </nav>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="tel:+923092919377"
+                dir="ltr"
+                className="text-sm font-semibold text-amber-200 transition-colors hover:text-[#f3d9a4]"
+              >
+                03092919377
+              </a>
+              <a
+                href="https://wa.me/923092919377"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t.chatOnWhatsApp}
+                className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[#b08b4f] px-5 py-2.5 font-semibold text-white shadow-md shadow-amber-900/30 transition-colors hover:bg-[#9b7a44] ${
                   isUrdu ? 'text-sm leading-relaxed' : 'text-sm'
                 }`}
               >
-                {t.heroPrimaryCta}
+                <svg
+                  className="h-4 w-4 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.064 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.711.226 1.358.194 1.87.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.45 4.437-9.884 9.89-9.884a9.82 9.82 0 0 1 6.988 2.898 9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.438 9.884-9.888 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.334.157 11.89c0 2.096.547 4.143 1.588 5.946L.057 24l6.304-1.654a11.89 11.89 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.334 11.893-11.89a11.82 11.82 0 0 0-3.478-8.416z" />
+                </svg>
+                <span>{t.chatOnWhatsApp}</span>
               </a>
             </div>
           </div>
-
-          {/* Bottom bar */}
           <div
-            className={`mt-8 border-t border-white/10 pt-6 text-center text-[#a8bfae] lg:mt-10 ${
+            className={`mt-5 border-t border-white/10 pt-4 text-center text-[#a8bfae] ${
               isUrdu ? 'text-xs leading-loose' : 'text-xs'
             }`}
           >
